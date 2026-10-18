@@ -1,3 +1,5 @@
+package linear;
+
 /**
  * @author ShaheerZK
  */
@@ -8,7 +10,7 @@ public class LinkedListDeque<T>
     
     private LinkedList<T> deque;
     
-    LinkedListDeque()
+    public LinkedListDeque()
     {
         deque = new LinkedList();
     }

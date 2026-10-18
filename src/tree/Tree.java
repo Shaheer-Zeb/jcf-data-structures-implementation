@@ -1,3 +1,7 @@
+package tree;
+
+import linear.ArrayList;
+
 /**
  * A standard n-ary tree.
  * @author ShaheerZK

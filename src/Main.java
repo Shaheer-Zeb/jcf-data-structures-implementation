@@ -1,3 +1,17 @@
+import linear.ArrayList;
+import linear.LinkedListDeque;
+import linear.ArrayDeque;
+import linear.HashMap;
+import linear.LinkedList;
+import linear.Stack;
+import linear.Queue;
+import graph.UnweightedGraph;
+import heap.Heap;
+import heap.MaxHeap;
+import heap.MinHeap;
+import tree.BST;
+import tree.BinaryTree;
+
 /**
  * @author ShaheerZK
  */
@@ -13,7 +27,11 @@ public class Main
         //arrayDequeExample();
         //linkedListDeque();
         //binaryTreeExample();
-        bstExample();
+        //bstExample();
+        //graphExample();
+        minHeapExample();
+        //maxHeapExample();
+        
     }
     public static void stackExample()
     {
@@ -48,17 +66,14 @@ public class Main
     }
     public static void queueExample()
     {
-        final int SIZE = 20;
-        Queue<Double> queue = new Queue<>(SIZE);
+        Queue<Double> queue = new Queue<>();
         
-        for (int i = 0; i < SIZE; i++)
+        for (int i = 0; i < 10; i++)
         {
             queue.enqueue((double)i);
         }
-        for (int i = 0; i < SIZE; i++)
-        {
+        while (!queue.isEmpty())
             System.out.println(queue.dequeue());
-        }
     }
     public static void linkedListExample()
     {
@@ -146,5 +161,45 @@ public class Main
         bst.inorderTraversal(bst.getRoot());
         
         System.out.println(bst.search(99));
+    }
+    public static void graphExample()
+    {
+        UnweightedGraph<Integer> graph = new UnweightedGraph(false);
+        
+        graph.addVertex(1);
+        graph.addVertex(2);
+        graph.addVertex(3);
+        graph.addVertex(4);
+        
+        graph.addEdge(1, 2);
+        graph.addEdge(1, 4);
+        
+        graph.addEdge(2, 3);
+        graph.addEdge(3, 4);
+        
+        graph.bfs(1);
+    }
+    public static void minHeapExample()
+    {
+        Heap<Integer> heap = new MinHeap<>();
+        heap.insert(10);
+        heap.insert(3);
+        heap.insert(19);
+        heap.insert(1);
+        
+        for (Integer i : heap.heapSort())
+            System.out.println(i);
+    }
+    public static void maxHeapExample()
+    {
+        Heap<Integer> heap = new MaxHeap<>();
+        heap.insert(10);
+        heap.insert(3);
+        heap.insert(19);
+        heap.insert(1);
+        heap.insert(99);
+        
+        for (Integer i : heap.heapSort())
+            System.out.println(i);
     }
 }

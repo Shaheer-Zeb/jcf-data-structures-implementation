@@ -1,3 +1,8 @@
+package tree;
+
+import linear.Queue;
+import linear.ArrayList;
+
 /**
  * A standard unordered binary tree implementation.
  * @author ShaheerZK

@@ -1,3 +1,5 @@
+package linear;
+
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -45,13 +47,9 @@ public class LinkedList<T> implements Iterable<T>
             this.previous = previous;
             this.next = next;
         }
-        Node(T obj, Node previous)
+        Node(T obj)
         {
-            this(obj, previous, null);
-        }
-        Node()
-        {
-            this(null, null, null);
+            this(obj, null, null);
         }
     }
     /**
@@ -61,15 +59,16 @@ public class LinkedList<T> implements Iterable<T>
     public void add(T obj)
     {
         Node<T> node;
-        if (head == null)
+        if (head == null || tail == null)
         {
-            node = new Node(obj, null, null);
+            node = new Node(obj);
             head = node;
         }
         else
         {
-            node = new Node(obj, tail, null);
+            node = new Node(obj);
             tail.next = node;
+            node.previous = tail;
         }
         tail = node;            
         size ++;
@@ -80,8 +79,14 @@ public class LinkedList<T> implements Iterable<T>
      */
     public void addFirst(T obj)
     {
-        Node node = new Node(obj, null, head);
+        if (head == null)
+        {
+            add(obj);
+            return;
+        }
+        Node node = new Node(obj);
         head.previous = node;
+        node.next = head;
         head = node;
         size++;
     }
@@ -216,46 +221,42 @@ public class LinkedList<T> implements Iterable<T>
      */
     public T remove(int index)
     {
-        if (index < 0 || index >= size)
+        if (index == 0)
         {
-            System.out.println("The index has to be positive and less than the size.");
-            return null;
+            return removeFirst();
         }
-        Node node = head;
-        for (int i = 0; node != null; node = node.next, i++)
+        if (index == size - 1)
         {
-            if (node != head && node != tail && i == index)
+            return removeLast();
+        }
+        
+        if (index < 0 || index > size - 1)
+        {
+            try 
             {
-                T obj = (T)node.obj;
-                node.previous.next = node.next;
-                node.next.previous = node.previous;
-                node.obj = null;
-                node.next = null;
-                node.previous = null;
-                size--;
-                
-                return obj;
+                throw new Exception("Invalid index for removal.");
+            } 
+            catch (Exception ex) 
+            {
+                System.getLogger(LinkedList.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
-            else if (node == head && i == index)
+        }
+        int i = 0;
+        for (Node node = head; node != null; node = node.next, i++)
+        {
+            if (i == index)
             {
-                T obj = (T)node.obj;
-                head = head.next;
-                head.previous = null;
+                deleteHelper(node);
                 size--;
-                
-                return obj;
-            }
-            else if (node == tail && i == index)
-            {
-                T obj = (T)node.obj;
-                tail = tail.previous;
-                tail.next = null;
-                size--;
-                
-                return obj;
+                return (T)node.obj;
             }
         }
         return null;
+    }
+    private void deleteHelper(Node node)
+    {
+        node.previous.next = node.next;
+        node.next.previous = node.previous;
     }
     /**
      * Removes and returns true if it found the specified object, if the object isn't found or if it's null, it'd return false.
@@ -306,7 +307,14 @@ public class LinkedList<T> implements Iterable<T>
      */
     public T removeFirst()
     {
-        return remove(0);
+        if (head == null)
+            return null;
+        Node temp = head;
+        head = head.next;
+        if (head != null)
+            head.previous = null;
+        size--;
+        return (T)temp.obj;
     }
     /**
      * Removes and returns the last element on the list.
@@ -314,7 +322,12 @@ public class LinkedList<T> implements Iterable<T>
      */
     public T removeLast()
     {
-        return remove(size - 1);
+        Node temp = tail;
+        tail = tail.previous;
+        if (tail != null)
+            tail.next = null;
+        size--;
+        return (T)temp.obj;
     }
     /**
      * Returns the size of the LinkedList.

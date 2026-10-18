@@ -1,3 +1,5 @@
+package linear;
+
 import java.util.Objects;
 /**
  * A basic HashMap implementation using separate chaining.

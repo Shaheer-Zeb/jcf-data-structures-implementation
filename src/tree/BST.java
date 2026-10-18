@@ -1,3 +1,7 @@
+package tree;
+
+import linear.Queue;
+
 /**
  * A generic BST implementation for the objects that implement the Comparable interface. We need an obj of Comparable because 
  * we need to maintain an order in the BST. And yeah, the BST doesn't entertain duplicates.

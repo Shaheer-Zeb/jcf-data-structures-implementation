@@ -1,3 +1,5 @@
+package linear;
+
 /**
  * @author ShaheerZK
  */
@@ -8,7 +10,7 @@ public class ArrayDeque<T>
     
     private final ArrayList<T> deque;
     
-    ArrayDeque()
+    public ArrayDeque()
     {
         deque = new ArrayList<>();
     }
